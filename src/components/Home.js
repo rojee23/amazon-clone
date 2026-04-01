@@ -2,6 +2,8 @@ import React from "react";
 import "./Home.css";
 import Product from "./Product";
 import shortid from "shortid";
+import banner2 from "../images/banner2.jpeg";
+
 
 const Home = () => {
   return (
@@ -10,7 +12,7 @@ const Home = () => {
         {/* Banner */}
         <img
           className="home-banner"
-          src="https://m.media-amazon.com/images/I/71qid7QFWJL._SX3000_.jpg"
+          src={banner2}
           alt="banner"
         />
 

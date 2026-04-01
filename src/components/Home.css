@@ -10,7 +10,6 @@
 .home-container {
   position: relative;
 }
-
 /* ===========================
    BANNER
 =========================== */
@@ -19,8 +18,22 @@
   width: 100%;
   height: auto;
   z-index: -1;
-  margin-bottom: -150px;
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0));
+  margin-bottom: -190px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+
+  /* Fade-in effect */
+  opacity: 0;
+  animation: fadeInBanner 1.2s ease-in-out forwards;
+}
+
+/* Animation keyframes */
+@keyframes fadeInBanner {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* ===========================
@@ -41,12 +54,14 @@
 
 /* تأثير hover على المنتج */
 .product {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .product:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 /* تكبير الصورة عند hover */
