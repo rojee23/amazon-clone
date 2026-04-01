@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import amazonlogo from "../images/amazonlogo.png";
+import { Link, useNavigate } from "react-router-dom";
 import amazonlogo2 from "../images/amazonlogo2.png";
 import {
   signInWithEmailAndPassword,
@@ -8,35 +7,43 @@ import {
 } from "firebase/auth";
 import { auth } from "../firebase";
 import "./Login.css";
-import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+  // Used to navigate to another page after login/register
   const navigate = useNavigate();
+
+  // Local state for email and password inputs
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const signIn = (e) => {
-    e.preventDefault();
 
+  // Handle user sign-in
+  const signIn = (e) => {
+    e.preventDefault(); // Prevent page refresh
+
+    // Firebase login function
     signInWithEmailAndPassword(auth, email, password)
       .then((authUser) => {
-        if (auth) {
+        // If login successful → redirect to homepage
+        if (authUser) {
+          navigate("/");
+        }
+      })
+      .catch((error) => alert(error.message)); 
+  };
+
+  // Handle new user registration
+  const register = (e) => {
+    e.preventDefault();
+
+    // Firebase register function
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((authUser) => {
+        // If account created → redirect to homepage
+        if (authUser) {
           navigate("/");
         }
       })
       .catch((error) => alert(error.message));
-  };
-
-  const register = (e) => {
-    e.preventDefault();
-    createUserWithEmailAndPassword(auth, email, password)
-      .then((auth) => {
-        if (auth) {
-          navigate("/");
-        }
-      })
-      .catch((error) => {
-        alert(error.message);
-      });
   };
 
   return (
@@ -53,17 +60,21 @@ const Login = () => {
           <input
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)} // Update email state
           />
 
           <h5>Password</h5>
           <input
             type="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => setPassword(e.target.value)} // Update password state
           />
 
-          <button className="login-signin-button" type="submit" onClick={signIn}>
+          <button
+            className="login-signin-button"
+            type="submit"
+            onClick={signIn}
+          >
             Sign In
           </button>
 

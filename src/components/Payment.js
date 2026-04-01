@@ -8,9 +8,13 @@ import { db } from "../firebase";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 
 const Payment = () => {
+  // Access global state (basket + user) and dispatch
   const { state, dispatch } = useAuth();
+
+  // Used to navigate to the orders page after purchase
   const navigate = useNavigate();
 
+  // Remove a single item from the basket
   const removeFromBasket = (id) => {
     dispatch({
       type: "REMOVE_FROM_BASKET",
@@ -18,9 +22,11 @@ const Payment = () => {
     });
   };
 
+  // Handle Buy Now button click
   const handleBuyNow = async () => {
     console.log("handleBuyNow started");
 
+    // User must be logged in to place an order
     if (!state.user) {
       alert("You must be logged in");
       return;
@@ -28,20 +34,25 @@ const Payment = () => {
 
     console.log("User:", state.user.uid);
 
+    // Create a unique order ID using timestamp
     const orderId = Date.now().toString();
 
     try {
+      // Save order inside Firestore under:
+      // users → userId → orders → orderId
       await setDoc(doc(db, "users", state.user.uid, "orders", orderId), {
-        basket: state.basket,
-        amount: getBasketTotal(state.basket),
-        created: serverTimestamp(),
+        basket: state.basket, // All items in the basket
+        amount: getBasketTotal(state.basket), // Total price
+        created: serverTimestamp(), // Firestore timestamp
       });
 
       console.log("Order saved!");
 
+      // Empty the basket after successful order
       dispatch({ type: "EMPTY_BASKET" });
       console.log("Basket emptied");
 
+      // Redirect to orders page
       navigate("/orders");
       console.log("Navigated to /orders");
     } catch (error) {
@@ -51,11 +62,14 @@ const Payment = () => {
 
   return (
     <div className="payment">
+      {/* Header showing number of items */}
       <h1>
         Checkout (<Link to="/checkout">{state.basket.length} items</Link>)
       </h1>
 
-      {/* Delivery */}
+      {/* ============================
+          DELIVERY SECTION
+      ============================ */}
       <div className="payment-section">
         <h3>Delivery Address</h3>
         <div className="payment-details">
@@ -64,7 +78,6 @@ const Payment = () => {
         </div>
       </div>
 
-      {/* Review Items */}
       <div className="payment-section">
         <h3>Review Items</h3>
         <div className="payment-items">
@@ -89,11 +102,11 @@ const Payment = () => {
         </div>
       </div>
 
-      {/* Payment Method */}
       <div className="payment-section">
         <h3>Payment Method</h3>
 
         <div className="payment-details">
+          {/* Display total price */}
           <NumericFormat
             value={getBasketTotal(state.basket)}
             displayType="text"
@@ -103,6 +116,7 @@ const Payment = () => {
             renderText={(value) => <h3>Order Total: {value}</h3>}
           />
 
+          {/* Buy Now button */}
           <button className="buy-now-btn" onClick={handleBuyNow}>
             <span>Buy Now</span>
           </button>

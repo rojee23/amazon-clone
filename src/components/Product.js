@@ -1,12 +1,15 @@
-import React, { useState } from "react";
+import React from "react";
 import "./Product.css";
 import { useAuth } from "../context/GlobalState";
 
 const Product = ({ id, title, price, image, rating }) => {
+  // Access dispatch from Context API to update global state (basket)
   const { dispatch } = useAuth();
 
+  // Function to handle adding product to basket + animation
   const addToBasket = () => {
-    // ====== FLY TO CART ANIMATION ======
+    // ============================
+    // FLY TO CART ANIMATION
     const productImage = document.querySelector(`#img-${id}`);
     const cartIcon = document.querySelector(".header-Basket-option img");
 
@@ -23,9 +26,9 @@ const Product = ({ id, title, price, image, rating }) => {
       imgClone.style.zIndex = 9999;
 
       document.body.appendChild(imgClone);
-
       const cartRect = cartIcon.getBoundingClientRect();
 
+      // Move clone toward the cart
       setTimeout(() => {
         imgClone.style.top = cartRect.top + "px";
         imgClone.style.left = cartRect.left + "px";
@@ -34,12 +37,13 @@ const Product = ({ id, title, price, image, rating }) => {
         imgClone.style.opacity = "0.3";
       }, 50);
 
+      // Remove clone after animation ends
       setTimeout(() => {
         imgClone.remove();
       }, 800);
     }
 
-    // ====== ADD TO BASKET ======
+    // ADD PRODUCT TO BASKET
     dispatch({
       type: "ADD_TO_BASKET",
       item: { id, title, price, image, rating },
@@ -48,8 +52,10 @@ const Product = ({ id, title, price, image, rating }) => {
 
   return (
     <div className="product">
+      {/* Product information */}
       <div className="product-info">
         <p>{title}</p>
+
         <p className="product-price">
           <strong>${price}</strong>
         </p>
@@ -63,8 +69,8 @@ const Product = ({ id, title, price, image, rating }) => {
         </div>
       </div>
 
+      {/* Product image with unique ID for animation */}
       <img id={`img-${id}`} src={image} alt={title} />
-
       <button onClick={addToBasket}>Add to Basket</button>
     </div>
   );
