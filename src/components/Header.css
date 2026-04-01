@@ -1,0 +1,130 @@
+
+/* ===========================
+   HEADER CONTAINER
+=========================== */
+.header {
+  height: 60px;
+  background-color: #131921;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===========================
+   LOGO
+=========================== */
+.header-logo {
+  width: 110px;
+  object-fit: contain;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+/* ===========================
+   SEARCH BAR
+=========================== */
+.header-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-right: 20px;
+}
+
+.header-search-input {
+  height: 40px;
+  width: 100%;
+  border: none;
+  padding: 0 10px;
+  font-size: 15px;
+}
+
+.header-search-input:focus {
+  outline: none;
+}
+
+.header-search-icon {
+  width: 40px;
+  height: 38px;
+  background-color: #febd69;
+  padding: 8px;
+  cursor: pointer;
+} 
+ 
+/* ===========================
+   NAV OPTIONS
+=========================== */
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-option {
+  color: white;
+  display: flex;
+  flex-direction: column;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.header-optionLineOne {
+  font-size: 12px;
+}
+
+.header-optionLineTwo {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ===========================
+   CART
+=========================== */
+.header-Basket-option {
+  display: flex;
+  align-items: center;
+  color: white;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.header-Basket-option img {
+  width: 35px;
+  margin-right: 5px;
+}
+
+.header-Basket-count {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  .header {
+    padding: 0 10px;
+  }
+
+  .header-logo {
+    width: 90px;
+  }
+
+  .header-search-input {
+    font-size: 13px;
+  }
+
+  .header-optionLineOne,
+  .header-optionLineTwo {
+    font-size: 12px;
+  }
+
+  .header-Basket-option img {
+    width: 28px;
+  }
+}

@@ -1,0 +1,51 @@
+.orders {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.orders h1 {
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.no-orders {
+  font-size: 18px;
+  color: gray;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.order {
+  border: 1px solid lightgray;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: white;
+  border-radius: 4px;
+}
+
+.order-date {
+  color: gray;
+  margin-bottom: 10px;
+}
+
+.order-items {
+  margin-top: 10px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.order-item img {
+  width: 100px;
+  margin-right: 20px;
+  border-radius: 4px;
+}
+
+.order-total {
+  margin-top: 15px;
+  font-weight: bold;
+}

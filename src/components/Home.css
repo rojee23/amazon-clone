@@ -1,0 +1,69 @@
+/* ===========================
+   HOME PAGE
+=========================== */
+
+.home {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.home-container {
+  position: relative;
+}
+
+/* ===========================
+   BANNER
+=========================== */
+
+.home-banner {
+  width: 100%;
+  height: auto;
+  z-index: -1;
+  margin-bottom: -150px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0));
+}
+
+/* ===========================
+   ROWS
+=========================== */
+
+.home-row {
+  display: flex;
+  z-index: 1;
+  margin: 0 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===========================
+   PRODUCT INTERACTIONS
+=========================== */
+
+/* تأثير hover على المنتج */
+.product {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* تكبير الصورة عند hover */
+.product img {
+  transition: transform 0.3s ease;
+}
+
+.product:hover img {
+  transform: scale(1.1);
+}
+
+/* زر Add to Basket */
+.product button {
+  transition: transform 0.1s ease;
+}
+
+/* عند الضغط على الزر */
+.product button:active {
+  transform: scale(0.85);
+}

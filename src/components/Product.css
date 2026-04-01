@@ -1,0 +1,45 @@
+.product {
+  background-color: white;
+  z-index: 1;
+  flex: 1;
+  padding: 20px;
+  margin: 10px;
+  max-height: 400px;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 8px;
+}
+
+.product-info {
+  height: 100px;
+  margin-bottom: 15px;
+}
+
+.product-price {
+  margin-top: 5px;
+}
+
+.product-rating {
+  display: flex;
+}
+
+.product img {
+  max-height: 200px;
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.product button {
+  background-color: #f0c14b;
+  border: 1px solid #a88734;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.product img {
+  transition: transform 0.3s ease;
+}

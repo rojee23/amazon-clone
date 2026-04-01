@@ -1,0 +1,88 @@
+.payment {
+  background-color: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 1200px;
+}
+
+.payment > h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.payment > h1 a {
+  color: #007185;
+  text-decoration: none;
+}
+
+.payment-section {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid lightgray;
+}
+
+.payment-section h3 {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.payment-details {
+  margin-left: 20px;
+}
+
+.payment-items {
+  margin-left: 20px;
+}
+
+.payment-product {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.payment-product img {
+  width: 120px;
+  height: auto;
+  margin-right: 20px;
+  border-radius: 4px;
+}
+
+.payment-product-info p {
+  margin: 3px 0;
+}
+
+.remove-btn {
+  margin-top: 10px;
+  background-color: #f0c14b;
+  border: 1px solid #a88734;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.remove-btn:hover {
+  background-color: #ddb347;
+}
+
+.buy-now-btn {
+  margin-top: 15px;
+  background-color: #f0c14b;
+  border: 1px solid #a88734;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+
+.buy-now-btn:hover {
+  background-color: #ddb347;
+}
+
+.buy-now-btn span {
+  font-weight: 600;
+}
